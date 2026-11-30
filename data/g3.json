@@ -163,6 +163,7 @@
     "context": "Warga emas terjatuh kerana lantai basah; seorang individu leka dengan telefon dan terlupa mematikan seterika.",
     "status": "[Sebahagian Diperoleh / Dibina Semula]",
     "id": "g3-2025-09",
+    "experienceQuestions": [0],
     "ipck": [
       {
         "isi": "Nyatakan sama ada kamu pernah mengalami kejadian seperti dalam video.",
@@ -311,6 +312,7 @@
     "context": "Tabiat pemakanan dan pilihan makanan sihat/kurang sihat.",
     "status": "[MTL — Diterjemahkan / sebahagian disokong ML]",
     "id": "g3-2024-13",
+    "experienceQuestions": [0],
     "ipck": [
       {
         "isi": "Nyatakan sama ada kamu mengenali rakan yang mempunyai tabiat makan seperti dalam video.",
@@ -496,6 +498,7 @@
     "context": "Pusat penjaja dan budaya makan di Singapura.",
     "status": "[MTL — Diterjemahkan / sebahagian disokong ML]",
     "id": "g3-2023-18",
+    "experienceQuestions": [0],
     "ipck": [
       {
         "isi": "Nyatakan sama ada kamu pernah mengunjungi tempat seperti dalam video dan bagaimana perasaan kamu.",
@@ -533,6 +536,7 @@
     "context": "Seorang pelajar menggunakan peranti digital secara berlebihan/cuba mengurangkan penggunaannya.",
     "status": "[MTL — Diterjemahkan / sebahagian disokong ML]",
     "id": "g3-2023-19",
+    "experienceQuestions": [0],
     "ipck": [
       {
         "isi": "Nyatakan sama ada kamu pernah mengalami perkara seperti pelajar dalam video.",
@@ -570,6 +574,7 @@
     "context": "Basikal diletakkan teratur, pelajar belajar, warga emas bermain catur dan sukarelawan mengagihkan makanan.",
     "status": "[MTL — Diterjemahkan / sebahagian disokong ML]",
     "id": "g3-2023-20",
+    "experienceQuestions": [0],
     "ipck": [
       {
         "isi": "Nyatakan sama ada kamu pernah melihat ruang kolong blok digunakan seperti dalam video.",
@@ -681,6 +686,7 @@
     "context": "Sampah di pantai, pembuangan sampah, kitar semula dan amalan mesra alam.",
     "status": "[MTL — Diterjemahkan / sebahagian disokong ML]",
     "id": "g3-2023-23",
+    "experienceQuestions": [0],
     "ipck": [
       {
         "isi": "Nyatakan sama ada kamu pernah melihat perbuatan seperti dalam video yang merosakkan alam sekitar.",
@@ -866,6 +872,7 @@
     "context": "Kegiatan sukan/aktiviti luar dalam konteks ruang terhad di Singapura.",
     "status": "[MTL — Diterjemahkan]",
     "id": "g3-2022-28",
+    "experienceQuestions": [0],
     "ipck": [
       {
         "isi": "Nyatakan sama ada kamu pernah menyertai kegiatan seperti dalam video.",
@@ -903,6 +910,7 @@
     "context": "Individu membaca dalam pelbagai keadaan/tempat.",
     "status": "[MTL — Diterjemahkan]",
     "id": "g3-2022-29",
+    "experienceQuestions": [0],
     "ipck": [
       {
         "isi": "Nyatakan sama ada pengalaman membaca kamu serupa dengan yang dipaparkan.",
@@ -940,6 +948,7 @@
     "context": "Mendapatkan rawatan/ubat di farmasi dan perkhidmatan kesihatan.",
     "status": "[MTL — Diterjemahkan]",
     "id": "g3-2022-30",
+    "experienceQuestions": [0],
     "ipck": [
       {
         "isi": "Nyatakan sama ada kamu pernah mengunjungi tempat seperti dalam video untuk rawatan atau membeli ubat.",
@@ -1014,6 +1023,7 @@
     "context": "Perbuatan prihatin terhadap orang lain dalam kehidupan harian.",
     "status": "[MTL — Diterjemahkan / sebahagian disokong ML]",
     "id": "g3-2021-32",
+    "experienceQuestions": [0],
     "ipck": [
       {
         "isi": "Nyatakan sama ada kamu sering melihat perbuatan seperti dalam video.",
@@ -1162,6 +1172,7 @@
     "context": "Budak enggan mengutip sampah; kemudian pekerja pembersihan membantunya apabila dia tidak sihat.",
     "status": "[MTL — Diterjemahkan / sebahagian disokong ML]",
     "id": "g3-2021-36",
+    "experienceQuestions": [0],
     "ipck": [
       {
         "isi": "Nyatakan sama ada kamu pernah dilayan dengan hormat seperti budak dalam video.",
@@ -1199,6 +1210,7 @@
     "context": "Guru dan pelajar menyertai acara merentas desa di taman.",
     "status": "[MTL — Diterjemahkan / sebahagian disokong ML]",
     "id": "g3-2021-37",
+    "experienceQuestions": [0],
     "ipck": [
       {
         "isi": "Nyatakan sama ada kamu pernah menyertai kegiatan merentas desa seperti dalam video.",
@@ -1273,6 +1285,7 @@
     "context": "Sekumpulan pelajar menyebarkan khabar angin tentang seorang pelajar perempuan melalui media sosial.",
     "status": "[ML — Diperoleh]",
     "id": "g3-2020-39",
+    "experienceQuestions": [0],
     "ipck": [
       {
         "isi": "Nyatakan sama ada kamu pernah mengalami atau menyaksikan situasi yang berkaitan dengan video.",
@@ -1458,6 +1471,7 @@
     "context": "Seorang bapa membantu orang lain; anaknya memerhati dan mencontohinya.",
     "status": "[MTL — Diterjemahkan]",
     "id": "g3-2020-44",
+    "experienceQuestions": [1],
     "ipck": [
       {
         "isi": "Nyatakan sama ada kamu akan menjadi teladan seperti individu dalam video.",

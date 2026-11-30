@@ -225,16 +225,30 @@ const planFields = [
   ['contoh','Contoh','Apakah contoh yang menyokong isi saya?'],
   ['kaitan','Kaitan','Bagaimanakah contoh ini menjawab soalan?'],
 ];
+const experienceFields = [
+  ['apa','APA','Apakah pengalaman itu?'],
+  ['siapa','SIAPA','Siapakah yang terlibat?'],
+  ['diMana','DI MANA','Di manakah pengalaman itu berlaku?'],
+  ['bila','BILA','Bilakah pengalaman itu berlaku?'],
+  ['mengapa','MENGAPA','Mengapakah pengalaman ini bermakna bagi kamu?'],
+  ['bagaimana','BAGAIMANA','Bagaimanakah perasaan kamu?'],
+];
 const reviewFields = [
   ['direct','Jawapan saya menepati kehendak soalan.'],
   ['developed','Saya menerangkan sebab, cara atau kesan dengan jelas.'],
   ['example','Saya menggunakan contoh yang khusus dan relevan.'],
 ];
-function planPanel(plan, hints, legacy) {
-  return `<section class="panel"><h2>Rancang jawapan</h2><p>Tulis isi ringkas dengan I–P–C–K, kemudian cuba sampaikan jawapan secara lisan.</p>
-    <div class="plan-grid">${planFields.map(([key,name,placeholder]) => `<div class="plan-field">
-      <label for="plan-${key}">${name}</label><p id="help-${key}">${escape(hints[key])}</p>
-      <textarea id="plan-${key}" data-plan="${key}" aria-describedby="help-${key}" maxlength="500" placeholder="${placeholder}">${escape(plan[key] || '')}</textarea></div>`).join('')}</div>
+function planPanel(plan, hints, legacy, experience) {
+  const fields = experience
+    ? experienceFields.map(([key, name, prompt]) => [key, name, prompt, ''])
+    : planFields.map(([key, name, placeholder]) => [key, name, hints[key], placeholder]);
+  const previousPlan = experience ? planFields.filter(([key]) => plan[key]?.trim()) : [];
+  return `<section class="panel"><h2>${experience ? 'Rancang pengalaman dengan SAMMBoB' : 'Rancang jawapan'}</h2>
+    <p>${experience ? 'Catat butiran ringkas tentang pengalaman kamu. Jika kamu belum pernah melaluinya, gunakan satu pengalaman atau pemerhatian yang hampir sama.' : 'Tulis isi ringkas dengan I–P–C–K, kemudian cuba sampaikan jawapan secara lisan.'}</p>
+    <div class="plan-grid">${fields.map(([key,name,prompt,placeholder]) => `<div class="plan-field">
+      <label for="plan-${key}">${name}</label><p id="help-${key}">${escape(prompt)}</p>
+      <textarea id="plan-${key}" data-plan="${key}" aria-describedby="help-${key}" maxlength="500"${placeholder ? ` placeholder="${placeholder}"` : ''}>${escape(plan[key] || '')}</textarea></div>`).join('')}</div>
+    ${previousPlan.length ? `<details class="previous-plan"><summary>Catatan IPCK terdahulu</summary><dl>${previousPlan.map(([key, name]) => `<div><dt>${name}</dt><dd class="legacy-note">${escape(plan[key])}</dd></div>`).join('')}</dl></details>` : ''}
     ${legacy ? `<details><summary>Catatan terdahulu</summary><p class="legacy-note">${escape(legacy)}</p></details>` : ''}
     <p class="plan-notice" id="notice" role="status">Catatan disimpan dalam pelayar ini.</p>
   </section>`;
@@ -251,7 +265,7 @@ function practice(row) {
       ? '<section class="panel context-panel">'+thumbnail(row, true)+'<div><h2>Ringkasan konteks</h2><p>'+escape(row.context)+'</p></div></section>'+
         '<section class="panel"><h2>Soalan '+(index+1)+' daripada '+total+'</h2><p class="question">'+escape(row.questions[index])+'</p><div class="actions"><button id="prev" '+(index===0?'disabled':'')+'>Soalan sebelumnya</button><button id="next" '+(index===total-1?'disabled':'')+'>Soalan seterusnya</button></div></section>'
       : readingPanel(row)) +
-    (conversation ? planPanel(plan, row.ipck[index], progress[row.id]?.notes?.[index]) : '') +
+    (conversation ? planPanel(plan, row.ipck[index], progress[row.id]?.notes?.[index], row.experienceQuestions?.includes(index)) : '') +
     '<section class="panel"><h2>Semak latihan</h2>' +
     (conversation
       ? reviewFields.map(([key,label]) => `<label class="check"><input type="checkbox" data-review="${key}" ${plan.review?.[key] ? 'checked' : ''}> ${label}</label>`).join('')
@@ -315,7 +329,7 @@ function render() {
   } else home();
 }
 try {
-  [bank,readings]=await Promise.all(['./data/g3.json?v=3','./data/bacaan.json'].map(async path=>{
+  [bank,readings]=await Promise.all(['./data/g3.json?v=4','./data/bacaan.json'].map(async path=>{
     const response=await fetch(path);
     if (!response.ok) throw new Error('Data unavailable');
     return response.json();
