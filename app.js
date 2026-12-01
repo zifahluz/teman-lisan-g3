@@ -1,4 +1,5 @@
 import { notaPerbualan } from "./nota.js?v=15";
+import { renderOralCriteria } from "./kriteria-lisan.js?v=1";
 
 const main = document.querySelector('main');
 const storageKey = 'teman-lisan-g3.progress.v1';
@@ -321,6 +322,7 @@ function render() {
   }
   if (route==='perbualan' || route==='bacaan') list(route==='perbualan');
   else if (route==='kemajuan') dashboard();
+  else if (area === "kriteria-lisan") renderOralCriteria(main, route);
   else if (route.split("/")[0] === "nota-perbualan") main.innerHTML = notaPerbualan(route);
   else if (route.startsWith('latihan/')) {
     const row=[...bank,...readings].find(item=>item.id===route.slice(8));
