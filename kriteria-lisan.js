@@ -37,6 +37,27 @@ const conversation = [
 ];
 const conversationRanges = ['16–20', '11–15', '6–10', '1–5'];
 
+const conversationComparison = [
+  {
+    headings: ['Respons Peribadi', 'Pengembangan Idea'],
+    rows: [
+      ['Respons difikirkan dengan teliti', 'Idea jelas dan koheren'],
+      ['Respons menunjukkan pemahaman topik', 'Kebanyakan idea jelas dan koheren'],
+      ['Respons mudah sahaja', 'Beberapa idea agak jelas dan koheren'],
+      ['Hampir tiada respons peribadi', 'Hampir tidak dapat menghuraikan idea dengan jelas dan koheren'],
+    ],
+  },
+  {
+    headings: ['Bahasa', 'Kelancaran'],
+    rows: [
+      ['Kosa kata dan ayat pelbagai serta sesuai', 'Lancar dengan kelajuan yang sesuai'],
+      ['Kosa kata pelbagai dan sesuai, ayat mudah', 'Pada umumnya lancar'],
+      ['Kosa kata dan ayat asas, kadangkala kurang sesuai', 'Beberapa kali tersekat dan berhenti pada waktu yang tidak sesuai'],
+      ['Kosa kata dan ayat asas, kadangkala kurang sesuai', 'Kerap tersekat dan berhenti pada waktu yang tidak sesuai'],
+    ],
+  },
+];
+
 export function renderOralCriteria(main, route) {
   const isConversation = route === 'kriteria-lisan/perbualan';
   const components = isConversation ? conversation : [reading];
@@ -57,9 +78,9 @@ export function renderOralCriteria(main, route) {
     <div class="criteria-bands" role="group" aria-labelledby="criteria-pick">${ranges.map((range, i) => `<button type="button" class="criteria-tone-${i}" data-criteria-band="${i}"><strong>Jalur ${i + 1}</strong><small>${range} markah</small></button>`).join('')}</div>
     <article class="panel criteria-detail" aria-live="polite" aria-atomic="true"></article>
     <h3>Apakah perbezaannya?</h3>
-    <label class="criteria-compare-label" for="criteria-compare-aspect">Aspek untuk dibandingkan</label>
+    <label class="criteria-compare-label" for="criteria-compare-aspect">${isConversation ? 'Komponen untuk dibandingkan' : 'Aspek untuk dibandingkan'}</label>
     <select id="criteria-compare-aspect"></select>
-    <div class="criteria-compare" role="group" aria-label="Bandingkan jalur"></div>
+    <div class="criteria-compare${isConversation ? ' criteria-compare-paired' : ''}" role="group" aria-label="Bandingkan jalur"></div>
   </div>`;
 
   const detail = main.querySelector('.criteria-detail');
@@ -76,12 +97,22 @@ export function renderOralCriteria(main, route) {
     detail.className = `panel criteria-detail criteria-tone-${band}`;
     detail.innerHTML = `<div class="criteria-detail-head"><div><p>${component.name}</p><h3>Jalur ${band + 1}</h3></div><p class="criteria-score"><strong>${ranges[band]}</strong><small>daripada ${component.max} markah</small></p></div>
       <dl>${component.criteria.map((label, index) => `<div><dt>${label}</dt><dd>${component.bands[band][index]}</dd></div>`).join('')}</dl>`;
-    aspect.innerHTML = component.criteria.map((label, index) => `<option value="${index}">${label}</option>`).join('');
-    aspect.value = comparisonCriterion;
-    compare.innerHTML = component.bands.map((descriptors, index) => `<button type="button" class="criteria-tone-${index}" data-criteria-band="${index}" aria-pressed="${index === band}"><span><strong>Jalur ${index + 1}</strong><small>${ranges[index]} markah</small></span><span>${descriptors[comparisonCriterion]}</span></button>`).join('');
+    const options = isConversation ? components.map((item) => item.name) : component.criteria;
+    aspect.innerHTML = options.map((label, index) => `<option value="${index}">${label}</option>`).join('');
+    aspect.value = isConversation ? componentIndex : comparisonCriterion;
+    const comparison = isConversation ? conversationComparison[componentIndex] : null;
+    const headings = comparison
+      ? `<div class="criteria-compare-head" aria-hidden="true"><span>Jalur</span>${comparison.headings.map((label) => `<span>${label}</span>`).join('')}</div>`
+      : '';
+    compare.innerHTML = headings + component.bands.map((descriptors, index) => {
+      const values = comparison ? comparison.rows[index] : [descriptors[comparisonCriterion]];
+      const cells = values.map((value, column) => `<span>${comparison ? `<span class="criteria-sr-only">${comparison.headings[column]}: </span>` : ''}${value}</span>`).join('');
+      return `<button type="button" class="criteria-tone-${index}" data-criteria-band="${index}" aria-pressed="${index === band}"><span>${comparison ? '<span class="criteria-sr-only">Jalur </span>' : ''}<strong>${comparison ? index + 1 : `Jalur ${index + 1}`}</strong><small>${ranges[index]} markah</small></span>${cells}</button>`;
+    }).join('');
   }
   aspect.addEventListener('change', () => {
-    comparisonCriterion = Number(aspect.value);
+    if (isConversation) componentIndex = Number(aspect.value);
+    else comparisonCriterion = Number(aspect.value);
     update();
   });
   const panel = main.querySelector('.oral-criteria');

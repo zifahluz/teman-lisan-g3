@@ -376,3 +376,14 @@ header nav [aria-current="page"]{text-decoration-thickness:2px;color:var(--navy)
 
 .criteria-compare-label{display:block;font-weight:650}
 #criteria-compare-aspect{max-width:100%;margin:4px 0 12px}
+
+.criteria-compare-paired .criteria-compare-head,.criteria-compare-paired button{display:grid;grid-template-columns:5rem repeat(2,minmax(0,1fr));gap:clamp(8px,2vw,24px);align-items:center;padding:12px 14px}
+.criteria-compare-head{font-weight:750;color:var(--muted)}
+.criteria-compare-paired button{background:#fff}
+.criteria-compare-paired button[aria-pressed="true"]{background:var(--band-bg)}
+.criteria-compare-paired button>span:first-child strong{display:inline-grid;place-items:center;min-width:2rem;min-height:2rem;border-radius:8px;background:var(--band-bg);color:var(--band-line)}
+.criteria-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:480px){
+  .criteria-compare-paired .criteria-compare-head,.criteria-compare-paired button{grid-template-columns:3.5rem repeat(2,minmax(0,1fr));font-size:.875rem;padding:10px 8px}
+  .criteria-compare-paired button small{font-size:.75rem}
+}

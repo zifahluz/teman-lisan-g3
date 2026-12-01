@@ -1,5 +1,5 @@
 import { notaPerbualan } from "./nota.js?v=15";
-import { renderOralCriteria } from "./kriteria-lisan.js?v=1";
+import { renderOralCriteria } from "./kriteria-lisan.js?v=2";
 
 const main = document.querySelector('main');
 const storageKey = 'teman-lisan-g3.progress.v1';
